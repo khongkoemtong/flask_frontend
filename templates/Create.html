@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Ni's Snacks</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #e63946;
+            --secondary-color: #457b9d;
+            --accent-color: #f1faee;
+            --dark-color: #1d3557;
+            --light-color: #f8f9fa;
+            --success-color: #2a9d8f;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f8f9fa;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            
+        }
+        
+        .register-container {
+            max-width: 100%;
+            height: 100%;
+            
+        }
+        
+        .register-card {
+          
+            width: 100%;
+            
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            min-height: 100%px;
+        }
+        
+        .register-left {
+            background: linear-gradient(135deg, var(--success-color), #21867a);
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .register-left h2 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .register-left p {
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .benefit-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .benefit-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .benefit-list i {
+            background-color: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .register-right {
+            background-color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            max-height: 100%;
+        }
+        
+        .logo {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(230, 57, 70, 0.25);
+        }
+        
+        .input-group-text {
+            background-color: white;
+            border: 2px solid #e9ecef;
+            border-right: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 10px;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c1121f;
+            border-color: #c1121f;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-success:hover {
+            background-color: #21867a;
+            border-color: #21867a;
+            transform: translateY(-2px);
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 1.5rem 0;
+            color: #6c757d;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .divider span {
+            padding: 0 15px;
+        }
+        
+        .social-register {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-btn i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .social-btn.facebook {
+            background-color: #1877f2;
+            color: white;
+            border: none;
+        }
+        
+        .social-btn.google {
+            background-color: white;
+            color: #333;
+            border: 2px solid #dee2e6;
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+        
+        .password-strength {
+            margin-top: 5px;
+            height: 5px;
+            border-radius: 5px;
+            background-color: #e9ecef;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background-color 0.3s;
+        }
+        
+        .password-strength-text {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            text-align: right;
+        }
+        
+        .form-text {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+        
+        .terms-check {
+            margin-top: 1rem;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #e9ecef;
+            z-index: 1;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .step.active .step-number {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+            text-align: center;
+        }
+        
+        .step.active .step-label {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .register-left {
+                padding: 2rem;
+            }
+            
+            .register-right {
+                padding: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .register-card {
+                margin: 1rem;
+            }
+            
+            .social-register {
+                flex-direction: column;
+            }
+            
+            .benefit-list {
+                margin-bottom: 2rem;
+            }
+            
+            .register-right {
+                max-height: none;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .step-label {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class=" register-container">
+        <div class="row g-0 register-card">
+            <!-- Left Side: Benefits & Info -->
+            <div class="col-lg-6 register-left">
+                <div>
+                    <h2>Join the Ni's Snacks Family</h2>
+                    <p>Create an account to unlock exclusive benefits and enjoy homemade goodness delivered to your door.</p>
+                    
+                    <ul class="benefit-list">
+                        <li>
+                            <i class="bi bi-truck"></i>
+                            <span>Free delivery on orders over $25</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-percent"></i>
+                            <span>Member-only discounts and early access to sales</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-star"></i>
+                            <span>Earn rewards points with every purchase</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-gift"></i>
+                            <span>Birthday surprise gift every year</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-clock-history"></i>
+                            <span>Faster checkout with saved information</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-bell"></i>
+                            <span>Get notified about new products first</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <p class="mb-2">Already have an account?</p>
+                        <a href="{{url_for('login')}}" class="btn btn-outline-light">Sign In Instead</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Side: Registration Form -->
+            <div class="col-lg-6 register-right">
+                <div>
+                    <div class="logo">
+                        <i class="bi bi-egg-fried"></i>
+                        Ni's Snacks
+                    </div>
+                    
+                    <h3 class="mb-3">Create Your Account</h3>
+                    
+                    <!-- Step Indicator -->
+                    <div class="step-indicator">
+                        <div class="step completed" id="step1">
+                            <div class="step-number">1</div>
+                            <div class="step-label">Account</div>
+                        </div>
+                        <div class="step active" id="step2">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Personal</div>
+                        </div>
+                        <div class="step" id="step3">
+                            <div class="step-number">3</div>
+                            <div class="step-label">Preferences</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Registration Form -->
+                    <form id="registerForm">
+                        <!-- Step 1: Account Information -->
+                        <div class="step-content" id="step1-content">
+                            <h5 class="mb-3">Account Information</h5>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-envelope"></i>
+                                        </span>
+                                        <input type="email" class="form-control" id="email" placeholder="your.email@example.com" required>
+                                    </div>
+                                    <div class="form-text">We'll never share your email with anyone else.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="confirmEmail" class="form-label">Confirm Email *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-envelope-check"></i>
+                                        </span>
+                                        <input type="email" class="form-control" id="confirmEmail" placeholder="Confirm your email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="password" class="form-label">Password *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-lock"></i>
+                                        </span>
+                                        <input type="password" class="form-control" id="password" placeholder="Create a password" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="password-strength">
+                                        <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                                    </div>
+                                    <div class="password-strength-text" id="passwordStrengthText">Password strength: None</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-lock-fill"></i>
+                                        </span>
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" required>
+                                    </div>
+                                    <div class="form-text">Use at least 8 characters with a mix of letters, numbers & symbols.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <div></div> <!-- Empty div for spacing -->
+                                <button type="button" class="btn btn-primary next-step" data-next="step2">Next: Personal Info <i class="bi bi-arrow-right ms-1"></i></button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Personal Information -->
+                        <div class="step-content d-none" id="step2-content">
+                            <h5 class="mb-3">Personal Information</h5>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" placeholder="John" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" id="lastName" placeholder="Doe" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="bi bi-phone"></i>
+                                    </span>
+                                    <input type="tel" class="form-control" id="phone" placeholder="(555) 123-4567">
+                                </div>
+                                <div class="form-text">We'll only contact you about your orders.</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Delivery Address *</label>
+                                <textarea class="form-control" id="address" rows="2" placeholder="123 Main St, City, State, ZIP" required></textarea>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-outline-secondary prev-step" data-prev="step1"><i class="bi bi-arrow-left me-1"></i> Back</button>
+                                <button type="button" class="btn btn-primary next-step" data-next="step3">Next: Preferences <i class="bi bi-arrow-right ms-1"></i></button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Preferences & Terms -->
+                        <div class="step-content d-none" id="step3-content">
+                            <h5 class="mb-3">Preferences & Terms</h5>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">How did you hear about us?</label>
+                                <select class="form-select" id="referralSource">
+                                    <option value="" selected>Select an option</option>
+                                    <option value="friend">Friend or Family</option>
+                                    <option value="social">Social Media</option>
+                                    <option value="market">Local Market</option>
+                                    <option value="search">Online Search</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Communication Preferences</label>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="newsletter" checked>
+                                    <label class="form-check-label" for="newsletter">
+                                        Send me newsletters with new products and special offers
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="smsAlerts">
+                                    <label class="form-check-label" for="smsAlerts">
+                                        Send me SMS alerts about my order status (standard rates may apply)
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="terms-check mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms of Service</a> and <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a> *
+                                    </label>
+                                </div>
+                                <div class="form-text">You must agree to the terms to create an account.</div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-outline-secondary prev-step" data-prev="step2"><i class="bi bi-arrow-left me-1"></i> Back</button>
+                                <button type="submit" class="btn btn-success">Create Account <i class="bi bi-check-lg ms-1"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Divider -->
+                    <div class="divider">
+                        <span>Or sign up with</span>
+                    </div>
+                    
+                    <!-- Social Register Buttons -->
+                    <div class="social-register">
+                        <a href="#" class="social-btn facebook">
+                            <i class="bi bi-facebook"></i>
+                            Facebook
+                        </a>
+                        <a href="#" class="social-btn google">
+                            <i class="bi bi-google"></i>
+                            Google
+                        </a>
+                    </div>
+                    
+                    <!-- Links -->
+                    <div class="links">
+                        <p>Already have an account? <a href="login.html">Sign in here</a></p>
+                        <p><a href="../index.html">← Back to Homepage</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Terms of Service</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Acceptance of Terms</h6>
+                    <p>By creating an account with Ni's Snacks, you agree to these Terms of Service.</p>
+                    
+                    <h6>2. Account Registration</h6>
+                    <p>You must provide accurate and complete information when creating an account.</p>
+                    
+                    <h6>3. Orders and Payments</h6>
+                    <p>All orders are subject to availability and confirmation. Prices are subject to change without notice.</p>
+                    
+                    <h6>4. Delivery</h6>
+                    <p>Delivery times are estimates and not guaranteed. We deliver within local areas as specified on our website.</p>
+                    
+                    <h6>5. Returns and Refunds</h6>
+                    <p>Due to the perishable nature of our products, we do not accept returns. Refunds are issued at our discretion for quality issues.</p>
+                    
+                    <h6>6. Privacy</h6>
+                    <p>Your personal information is protected as described in our Privacy Policy.</p>
+                    
+                    <p class="mt-3"><small>Last updated: October 2023</small></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div class="modal fade" id="privacyModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Privacy Policy</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Information We Collect</h6>
+                    <p>We collect information you provide when creating an account, placing orders, or contacting us.</p>
+                    
+                    <h6>2. How We Use Your Information</h6>
+                    <p>We use your information to process orders, communicate with you, and improve our services.</p>
+                    
+                    <h6>3. Information Sharing</h6>
+                    <p>We do not sell your personal information. We may share information with delivery services to fulfill your orders.</p>
+                    
+                    <h6>4. Data Security</h6>
+                    <p>We implement security measures to protect your personal information.</p>
+                    
+                    <h6>5. Your Choices</h6>
+                    <p>You can update your account information and communication preferences at any time.</p>
+                    
+                    <h6>6. Cookies</h6>
+                    <p>We use cookies to improve your browsing experience and analyze site traffic.</p>
+                    
+                    <p class="mt-3"><small>Last updated: October 2023</small></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('passwordStrengthBar');
+            const strengthText = document.getElementById('passwordStrengthText');
+            
+            let strength = 0;
+            let text = 'None';
+            let color = '#e63946';
+            
+            // Check password strength
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            
+            // Update strength indicator
+            switch(strength) {
+                case 0:
+                    text = 'None';
+                    color = '#e63946';
+                    break;
+                case 1:
+                    text = 'Weak';
+                    color = '#e63946';
+                    break;
+                case 2:
+                    text = 'Fair';
+                    color = '#f4a261';
+                    break;
+                case 3:
+                    text = 'Good';
+                    color = '#2a9d8f';
+                    break;
+                case 4:
+                    text = 'Strong';
+                    color = '#2a9d8f';
+                    break;
+            }
+            
+            strengthBar.style.width = `${strength * 25}%`;
+            strengthBar.style.backgroundColor = color;
+            strengthText.textContent = `Password strength: ${text}`;
+            strengthText.style.color = color;
+        });
+        
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('bi-eye');
+                icon.classList.add('bi-eye-slash');
+                this.setAttribute('aria-label', 'Hide password');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('bi-eye-slash');
+                icon.classList.add('bi-eye');
+                this.setAttribute('aria-label', 'Show password');
+            }
+        });
+        
+        // Step navigation
+        document.querySelectorAll('.next-step').forEach(button => {
+            button.addEventListener('click', function() {
+                const nextStep = this.getAttribute('data-next');
+                const currentStep = nextStep === 'step2' ? 'step1' : 'step2';
+                
+                // Validate current step before proceeding
+                if (validateStep(currentStep)) {
+                    navigateToStep(nextStep);
+                }
+            });
+        });
+        
+        document.querySelectorAll('.prev-step').forEach(button => {
+            button.addEventListener('click', function() {
+                const prevStep = this.getAttribute('data-prev');
+                navigateToStep(prevStep);
+            });
+        });
+        
+        function navigateToStep(stepId) {
+            // Hide all step contents
+            document.querySelectorAll('.step-content').forEach(content => {
+                content.classList.add('d-none');
+            });
+            
+            // Show selected step content
+            document.getElementById(`${stepId}-content`).classList.remove('d-none');
+            
+            // Update step indicator
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            
+            // Mark previous steps as completed
+            const stepNumber = parseInt(stepId.replace('step', ''));
+            for (let i = 1; i <= stepNumber; i++) {
+                const stepElement = document.getElementById(`step${i}`);
+                if (i < stepNumber) {
+                    stepElement.classList.add('completed');
+                } else {
+                    stepElement.classList.add('active');
+                }
+            }
+            
+            // Scroll to top of form
+            document.querySelector('.register-right').scrollTop = 0;
+        }
+        
+        function validateStep(stepId) {
+            const stepContent = document.getElementById(`${stepId}-content`);
+            const inputs = stepContent.querySelectorAll('input[required], select[required], textarea[required]');
+            
+            let isValid = true;
+            
+            for (const input of inputs) {
+                if (!input.value.trim()) {
+                    showAlert(`Please fill in: ${input.previousElementSibling?.textContent || 'required field'}`, 'warning');
+                    input.focus();
+                    isValid = false;
+                    break;
+                }
+                
+                // Special validation for email confirmation
+                if (input.id === 'confirmEmail') {
+                    const email = document.getElementById('email').value;
+                    if (input.value !== email) {
+                        showAlert('Email addresses do not match', 'warning');
+                        input.focus();
+                        isValid = false;
+                        break;
+                    }
+                }
+                
+                // Special validation for password confirmation
+                if (input.id === 'confirmPassword') {
+                    const password = document.getElementById('password').value;
+                    if (input.value !== password) {
+                        showAlert('Passwords do not match', 'warning');
+                        input.focus();
+                        isValid = false;
+                        break;
+                    }
+                }
+                
+                // Email format validation
+                if (input.type === 'email' && input.value) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(input.value)) {
+                        showAlert('Please enter a valid email address', 'warning');
+                        input.focus();
+                        isValid = false;
+                        break;
+                    }
+                }
+            }
+            
+            return isValid;
+        }
+        
+        // Form submission handler
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate all steps
+            if (!validateStep('step1') || !validateStep('step2') || !validateStep('step3')) {
+                showAlert('Please complete all required fields correctly', 'danger');
+                return;
+            }
+            
+            // Check if terms are accepted
+            if (!document.getElementById('terms').checked) {
+                showAlert('You must accept the Terms of Service and Privacy Policy', 'warning');
+                return;
+            }
+            
+            // Gather form data
+            const formData = {
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                referralSource: document.getElementById('referralSource').value,
+                newsletter: document.getElementById('newsletter').checked,
+                smsAlerts: document.getElementById('smsAlerts').checked
+            };
+            
+            // Simulate registration process
+            showAlert('Creating your account...', 'info');
+            
+            setTimeout(() => {
+                showAlert('Account created successfully! Welcome to Ni\'s Snacks!', 'success');
+                
+                // In a real application, you would submit to a server here
+                console.log('Registration data:', formData);
+                
+                // Redirect to login or dashboard after successful registration
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }, 1500);
+        });
+        
+        // Show alert message
+        function showAlert(message, type) {
+            // Remove existing alerts
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert && !existingAlert.classList.contains('alert-info')) {
+                existingAlert.remove();
+            }
+            
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show mt-3`;
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            
+            // Insert after the step indicator
+            const stepIndicator = document.querySelector('.step-indicator');
+            stepIndicator.insertAdjacentElement('afterend', alertDiv);
+            
+            // Auto-remove alert after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentElement) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+        
+        // Initialize to step 1
+        document.addEventListener('DOMContentLoaded', function() {
+            navigateToStep('step1');
+        });
+    </script>
+</body>
+</html>
